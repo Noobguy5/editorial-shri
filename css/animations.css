@@ -1,0 +1,458 @@
+/* ==========================================================================
+   THE SHRITI ISSUE — Animation & Choreography System
+   Distinct Entrance Identities Per Page + GPU-Prioritized Motion
+   ========================================================================== */
+
+@keyframes pulseDot {
+  0%, 100% { transform: scale(1); opacity: 0.7; }
+  50% { transform: scale(1.45); opacity: 1; }
+}
+
+@keyframes vinylSpin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes subtleFloat {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1.015); }
+  50% { transform: translate3d(0, -8px, 0) scale(1.028); }
+}
+
+@keyframes stampSlam {
+  0% { opacity: 0; transform: scale(1.55) rotate(-10deg); }
+  65% { opacity: 1; transform: scale(0.95) rotate(-2deg); }
+  100% { opacity: 1; transform: scale(1) rotate(-3deg); }
+}
+
+@keyframes lineDraw {
+  to { stroke-dashoffset: 0; }
+}
+
+/* ==========================================================================
+   Cinematic Magazine Page Transition Curtain
+   ========================================================================== */
+
+.page-transition-curtain {
+  position: fixed;
+  inset: 0;
+  z-index: 990;
+  pointer-events: none;
+  display: grid;
+  place-items: center;
+  background-color: var(--burgundy-deep);
+  transform: translateY(100%);
+  transition: transform 0.56s var(--ease-editorial);
+}
+
+.page-transition-curtain::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--cream);
+  transform: translateY(10%);
+  opacity: 0.14;
+}
+
+.page-transition-curtain.is-entering {
+  pointer-events: auto;
+  transform: translateY(0%);
+}
+
+.page-transition-curtain.is-arriving {
+  transform: translateY(0%);
+}
+
+.page-transition-curtain.is-lifted {
+  transform: translateY(-102%);
+}
+
+.curtain-label {
+  position: relative;
+  z-index: 1;
+  color: var(--cream);
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  opacity: 0;
+  transform: translateY(12px);
+  transition: opacity 0.35s ease 0.12s, transform 0.45s var(--ease-editorial) 0.12s;
+}
+
+.page-transition-curtain.is-entering .curtain-label,
+.page-transition-curtain.is-arriving .curtain-label {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.curtain-label-kicker {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--dusty-pink);
+}
+
+.curtain-label-title {
+  font-family: var(--font-serif);
+  font-size: clamp(2rem, 4.5vw, 3.6rem);
+  font-style: italic;
+}
+
+/* ==========================================================================
+   Scroll-Triggered Reveal Primitives (Distinct Directions & Masks)
+   ========================================================================== */
+
+[data-reveal] {
+  opacity: 0;
+  transition:
+    opacity 0.75s var(--ease-editorial),
+    transform 0.85s var(--ease-editorial),
+    clip-path 0.9s var(--ease-editorial);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+
+[data-reveal="up"] {
+  transform: translate3d(0, 28px, 0);
+}
+
+[data-reveal="left"] {
+  transform: translate3d(-34px, 0, 0);
+}
+
+[data-reveal="right"] {
+  transform: translate3d(34px, 0, 0);
+}
+
+[data-reveal="scale"] {
+  transform: scale(0.94);
+}
+
+[data-reveal="mask-up"] {
+  opacity: 1;
+  clip-path: inset(100% 0 0 0);
+}
+
+[data-reveal="mask-left"] {
+  opacity: 1;
+  clip-path: inset(0 100% 0 0);
+}
+
+[data-reveal="mask-diag"] {
+  opacity: 1;
+  clip-path: polygon(0 0, 0 0, 0 100%, 0 100%);
+}
+
+[data-reveal].is-revealed {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
+  clip-path: inset(0 0 0 0);
+}
+
+[data-reveal="mask-diag"].is-revealed {
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%);
+}
+
+/* ==========================================================================
+   PAGE 1 IDENTITY — Staggered Curtain Title & Portrait Expand
+   ========================================================================== */
+
+.cover-title-line > span {
+  display: inline-block;
+  transform: translateY(108%);
+  transition: transform 0.95s var(--ease-editorial);
+}
+
+.is-page-active .cover-title-line:nth-child(1) > span {
+  transform: translateY(0);
+  transition-delay: 80ms;
+}
+
+.is-page-active .cover-title-line:nth-child(2) > span {
+  transform: translateY(0);
+  transition-delay: 210ms;
+}
+
+.cover-portrait-inner {
+  clip-path: inset(12% 10% 12% 10%);
+  opacity: 0;
+  transition: clip-path 1.15s var(--ease-editorial) 180ms, opacity 0.7s ease 180ms;
+}
+
+.is-page-active .cover-portrait-inner {
+  clip-path: inset(0% 0% 0% 0%);
+  opacity: 1;
+}
+
+.is-page-active .cover-portrait-inner img {
+  animation: subtleFloat 14s ease-in-out infinite 1.2s;
+}
+
+.cover-teaser-item {
+  opacity: 0;
+  transform: translateX(-20px);
+  transition: opacity 0.6s ease, transform 0.7s var(--ease-editorial);
+}
+
+.is-page-active .cover-teaser-item {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.is-page-active .cover-teaser-item:nth-child(1) { transition-delay: 240ms; }
+.is-page-active .cover-teaser-item:nth-child(2) { transition-delay: 310ms; }
+.is-page-active .cover-teaser-item:nth-child(3) { transition-delay: 380ms; }
+.is-page-active .cover-teaser-item:nth-child(4) { transition-delay: 450ms; }
+.is-page-active .cover-teaser-item:nth-child(5) { transition-delay: 520ms; }
+.is-page-active .cover-teaser-item:nth-child(6) { transition-delay: 590ms; }
+
+.cover-stamp-tag {
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity 0.6s ease 550ms, transform 0.7s var(--ease-editorial) 550ms;
+}
+
+.is-page-active .cover-stamp-tag {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ==========================================================================
+   PAGE 2 IDENTITY — Constellation Line-Draw & Oval Mask
+   ========================================================================== */
+
+.map-portrait-arch .photo-frame {
+  clip-path: circle(0% at 50% 52%);
+  transition: clip-path 1.1s var(--ease-editorial) 150ms;
+}
+
+.is-page-active .map-portrait-arch .photo-frame {
+  clip-path: circle(78% at 50% 50%);
+}
+
+.trait-node {
+  opacity: 0;
+  transform: scale(0.9) translateY(14px);
+}
+
+.is-page-active .trait-node {
+  opacity: 1;
+  transform: scale(1) translateY(0);
+  transition:
+    opacity 0.65s ease var(--node-delay, 250ms),
+    transform 0.75s var(--ease-editorial) var(--node-delay, 250ms),
+    border-color 0.25s ease,
+    background-color 0.25s ease;
+}
+
+.map-line {
+  stroke-dasharray: 460;
+  stroke-dashoffset: 460;
+}
+
+.is-page-active .map-line {
+  animation: lineDraw 1.05s var(--ease-editorial) forwards;
+  animation-delay: var(--line-delay, 220ms);
+}
+
+/* ==========================================================================
+   PAGE 4 IDENTITY — Stamp Press & Telemetry Meters
+   ========================================================================== */
+
+.dossier-stamp {
+  opacity: 0;
+}
+
+.is-page-active .dossier-stamp {
+  animation: stampSlam 0.72s var(--ease-editorial) 250ms forwards;
+}
+
+.files-module {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 0.65s ease var(--mod-delay, 200ms), transform 0.75s var(--ease-editorial) var(--mod-delay, 200ms);
+}
+
+.is-page-active .files-module {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ==========================================================================
+   PAGE 5 IDENTITY — Optical Shutter Masks & Lightbox
+   ========================================================================== */
+
+.gallery-hero-frame img,
+.collage-tall img,
+.collage-inset img {
+  will-change: transform;
+}
+
+/* ==========================================================================
+   PAGE 6 IDENTITY — Vinyl & Tracklist Stagger
+   ========================================================================== */
+
+.track-row {
+  opacity: 0;
+  transform: translateX(-22px);
+}
+
+.is-page-active .track-row {
+  opacity: 1;
+  transform: translateX(0);
+  transition:
+    opacity 0.6s ease var(--track-delay, 160ms),
+    transform 0.75s var(--ease-editorial) var(--track-delay, 160ms),
+    background-color 0.3s ease,
+    padding-left 0.35s var(--ease-editorial);
+}
+
+/* ==========================================================================
+   PAGE 7 IDENTITY — Letter Progressive Reveal & Final Mask
+   ========================================================================== */
+
+.letter-paragraph {
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity 0.75s ease var(--para-delay, 100ms), transform 0.8s var(--ease-editorial) var(--para-delay, 100ms);
+}
+
+.letter-folio.is-opened .letter-paragraph {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.final-portrait-frame .photo-frame {
+  clip-path: inset(0 0 100% 0);
+  transition: clip-path 1.2s var(--ease-editorial) 240ms;
+}
+
+.is-page-active .final-portrait-frame .photo-frame {
+  clip-path: inset(0 0 0 0);
+}
+
+/* ==========================================================================
+   Living Editorial Details: Cursor Aura, Marquee, Reticle Sweep & Glow
+   ========================================================================== */
+
+@keyframes marqueeScroll {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+@keyframes reticleScan {
+  0%, 100% { transform: translateY(0%); opacity: 0.25; }
+  50% { transform: translateY(100%); opacity: 0.65; }
+}
+
+/* Editorial Cursor Follower (Desktop Mouse Only) */
+.editorial-cursor {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 1px solid rgba(74, 21, 37, 0.45);
+  background: rgba(230, 199, 201, 0.14);
+  pointer-events: none;
+  z-index: 995;
+  transform: translate3d(-100px, -100px, 0) scale(1);
+  transition: width 0.28s var(--ease-editorial), height 0.28s var(--ease-editorial), background-color 0.25s ease, border-color 0.25s ease, opacity 0.25s ease;
+  opacity: 0;
+}
+
+.editorial-cursor.is-visible {
+  opacity: 1;
+}
+
+.editorial-cursor.is-hovering {
+  width: 48px;
+  height: 48px;
+  background: rgba(74, 21, 37, 0.1);
+  border-color: var(--burgundy);
+}
+
+/* Seamless Editorial Ticker */
+.editorial-ticker {
+  overflow: hidden;
+  border-top: 1px solid var(--rule);
+  border-bottom: 1px solid var(--rule);
+  background: var(--burgundy-deep);
+  color: var(--dusty-pink);
+  padding-block: 0.45rem;
+  margin-top: 1.5rem;
+}
+
+.editorial-ticker-track {
+  display: flex;
+  width: max-content;
+  gap: 2.5rem;
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  animation: marqueeScroll 28s linear infinite;
+}
+
+.editorial-ticker:hover .editorial-ticker-track {
+  animation-play-state: paused;
+}
+
+/* Page 4 Reticle Inspection Line */
+.files-center-reticle .photo-frame::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 1.5px;
+  background: linear-gradient(90deg, transparent, var(--burgundy), transparent);
+  z-index: 3;
+  pointer-events: none;
+  animation: reticleScan 4.5s ease-in-out infinite;
+}
+
+/* Page 2 Active Trait Pulse */
+.trait-node.is-active::after {
+  content: "";
+  position: absolute;
+  inset: -4px;
+  border: 1px solid rgba(74, 21, 37, 0.28);
+  pointer-events: none;
+  animation: pulseDot 2.4s ease-in-out infinite;
+}
+
+/* ==========================================================================
+   Reduced Motion Accessibility
+   ========================================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  [data-reveal],
+  .cover-title-line > span,
+  .cover-portrait-inner,
+  .cover-teaser-item,
+  .cover-stamp-tag,
+  .map-portrait-arch .photo-frame,
+  .trait-node,
+  .files-module,
+  .track-row,
+  .letter-paragraph,
+  .final-portrait-frame .photo-frame,
+  .dossier-stamp,
+  .meter-fill {
+    opacity: 1 !important;
+    transform: none !important;
+    clip-path: none !important;
+    stroke-dashoffset: 0 !important;
+  }
+}

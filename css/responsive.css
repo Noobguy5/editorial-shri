@@ -1,0 +1,278 @@
+/* ==========================================================================
+   THE SHRITI ISSUE — Responsive Editorial Layouts
+   Intentional Mobile, Tablet & Desktop Re-choreography
+   ========================================================================== */
+
+@media (max-width: 1120px) {
+  .cover-sheet {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .cover-stamp-tag {
+    left: 0.75rem;
+    bottom: 0.9rem;
+  }
+
+  .personality-map-shell {
+    min-height: 730px;
+  }
+
+  .trait-node {
+    width: 165px;
+    padding: 0.65rem 0.75rem;
+  }
+
+  .files-diagram-grid {
+    grid-template-columns: 1fr 260px 1fr;
+  }
+
+  .soundtrack-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 860px) {
+  /* Masthead refinement */
+  .mag-header-inner {
+    grid-template-columns: auto 1fr auto;
+  }
+
+  .mag-brand-issue,
+  .header-edit-btn {
+    display: none;
+  }
+
+  .mag-page-indicator {
+    font-size: 0.6rem;
+    letter-spacing: 0.12em;
+  }
+
+  .mini-audio-pill span.mini-audio-label {
+    display: none;
+  }
+
+  /* Page 1 Cover */
+  .cover-sheet {
+    grid-template-columns: 1fr;
+  }
+
+  .cover-portrait-col {
+    order: -1;
+  }
+
+  .cover-portrait-frame {
+    max-height: 54vh;
+  }
+
+  .cover-masthead {
+    order: -2;
+    margin-bottom: 0;
+  }
+
+  /* Page 2 Chapter Header & Personality Map -> Vertical Editorial Constellation */
+  .chapter-header,
+  .trait-dossier-grid,
+  .files-analytics-grid,
+  .files-lower-grid,
+  .final-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .personality-map-shell {
+    min-height: auto;
+    padding: 1.5rem 1.15rem;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.85rem;
+  }
+
+  .personality-svg,
+  .map-margin-note {
+    display: none;
+  }
+
+  .map-center-portrait {
+    position: relative;
+    top: auto;
+    left: auto;
+    transform: none;
+    grid-column: 1 / -1;
+    width: min(260px, 78%);
+    margin: 0 auto 1rem;
+  }
+
+  .trait-node {
+    position: relative;
+    top: auto !important;
+    bottom: auto !important;
+    left: auto !important;
+    right: auto !important;
+    width: 100%;
+  }
+
+  /* Page 3 Moodboard -> Balanced 2-col Editorial */
+  .moodboard-canvas {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .mb-span-5,
+  .mb-span-4,
+  .mb-span-3,
+  .mb-span-6,
+  .mb-span-7 {
+    grid-column: span 1;
+  }
+
+  .mb-span-7 {
+    grid-column: 1 / -1;
+  }
+
+  .mb-offset-down,
+  .mb-offset-up {
+    margin-top: 0;
+  }
+
+  /* Page 4 Shriti Files -> Vertical Flowchart Schematic */
+  .files-diagram-grid {
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
+  }
+
+  .files-center-reticle {
+    order: -1;
+    max-width: 280px;
+    width: 100%;
+    margin: 0 auto;
+  }
+
+  .files-module::after {
+    display: none;
+  }
+
+  .flowchart-steps {
+    grid-template-columns: 1fr;
+  }
+
+  .flow-connector {
+    transform: rotate(90deg);
+    padding-block: 0.15rem;
+  }
+
+  /* Page 5 Gallery */
+  .gallery-hero-overlay {
+    margin: -1.75rem 1rem 0;
+  }
+
+  .gallery-collage {
+    grid-template-columns: 1fr;
+  }
+
+  .collage-tall,
+  .collage-inset {
+    grid-column: 1 / -1;
+    margin-left: 0;
+  }
+
+  .gallery-feature-split {
+    grid-template-columns: 1fr;
+  }
+
+  .feature-primary,
+  .feature-secondary-pair {
+    grid-column: 1 / -1;
+  }
+
+  /* Page 7 Final Note */
+  .final-portrait-col {
+    order: -1;
+  }
+}
+
+@media (max-width: 580px) {
+  :root {
+    --header-h: 54px;
+  }
+
+  .mag-brand-title {
+    font-size: 0.96rem;
+    letter-spacing: 0.04em;
+  }
+
+  .mag-page-indicator {
+    display: none;
+  }
+
+  .personality-map-shell {
+    grid-template-columns: 1fr;
+  }
+
+  .moodboard-canvas {
+    grid-template-columns: 1fr;
+  }
+
+  .feature-secondary-pair {
+    grid-template-columns: 1fr;
+  }
+
+  .mag-folio-inner {
+    grid-template-columns: 1fr 1fr;
+    row-gap: 1rem;
+  }
+
+  .folio-center {
+    grid-column: 1 / -1;
+    order: 3;
+    padding-top: 0.5rem;
+    border-top: 1px solid var(--rule);
+    width: 100%;
+  }
+
+  .folio-link--next {
+    text-align: right;
+  }
+
+  .lightbox-stage {
+    grid-template-columns: 1fr;
+    grid-template-rows: 1fr auto;
+  }
+
+  .lightbox-nav-btn--prev,
+  .lightbox-nav-btn--next {
+    display: none;
+  }
+
+  .lightbox-mobile-nav {
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+    margin-top: 0.75rem;
+  }
+
+  .transport-controls {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .transport-buttons {
+    justify-content: space-between;
+  }
+
+  .volume-group {
+    justify-content: space-between;
+  }
+
+  .volume-slider {
+    flex: 1;
+  }
+
+  .deck-visual-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+@media (min-width: 581px) {
+  .lightbox-mobile-nav {
+    display: none;
+  }
+}
